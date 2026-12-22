@@ -21,6 +21,7 @@ const DATOS = {
   grilla:      "https://drive.google.com/file/d/1khfaByqR4VlMDWBIMipfxd6hFytaf_-T/view",
   whatsapp:    "5491134866068",
   mensaje:     "Hola, quiero más información",
+  grupo:       "https://chat.whatsapp.com/FhuC6nA43FaJtaZ1nQvItz",
   instagram:   "https://www.instagram.com/snake.gym/",
   resena:      "https://search.google.com/local/writereview?placeid=ChIJ_ZunjGG3vJURbkfueONfQQ0"
 
@@ -119,11 +120,11 @@ h1 img { display: block; width: 256px; height: auto; margin: 0 auto; }
   gap: 14px;
   width: 100%;
   min-height: 56px;
-  padding: 8px 20px 8px 18px;
+  padding: 8px 14px 8px 18px;
   border: 0;
   background: none;
   color: var(--blanco);
-  font: 600 clamp(15.5px, 4.4vw, 17px)/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  font: 600 clamp(15px, 4.2vw, 17px)/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -216,6 +217,10 @@ dialog::backdrop { background: rgb(20 20 20 / .78); }
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H8.2z"/><path d="M8.3 9h7.4M8.3 12.5h4.7"/></svg>
         <span>WhatsApp</span></a></li>
 
+      <li><a class="placa" id="grupo" href="https://chat.whatsapp.com/FhuC6nA43FaJtaZ1nQvItz">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.2" cy="7.8" r="3.3"/><path d="M3 19.5v-1.2a4.4 4.4 0 0 1 4.4-4.4H11a4.4 4.4 0 0 1 4.4 4.4v1.2M15.6 4.7a3.3 3.3 0 0 1 0 6.2M18 14.2a4.4 4.4 0 0 1 3 4.1v1.2"/></svg>
+        <span>Sumarme al grupo de&nbsp;WhatsApp</span></a></li>
+
       <li><a class="placa" id="instagram" href="https://www.instagram.com/snake.gym/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.7l1.6-2.5h4.4l1.6 2.5h2.7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.8" r="3.6"/></svg>
         <span>Instagram</span></a></li>
@@ -282,6 +287,7 @@ dialog::backdrop { background: rgb(20 20 20 / .78); }
   const links = {
     grilla: url(DATOS.grilla),
     whatsapp: numero && "https://wa.me/" + numero + (mensaje ? "?text=" + encodeURIComponent(mensaje) : ""),
+    grupo: url(DATOS.grupo),
     instagram: url(DATOS.instagram),
     resena: url(DATOS.resena),
     mercadopago: url(DATOS.mercadoPago)
