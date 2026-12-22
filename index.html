@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake Gym | Links</title>
+
+<!-- ==================================================================
+     DATOS DE LA PÁGINA: esto es lo único que hay que tocar.
+     Escribí siempre entre las comillas y no borres las comas del final.
+     Si un dato queda vacío (""), ese botón se ve apagado y dice "Próximamente".
+     ================================================================== -->
+<script>
+const DATOS = {
+
+  mercadoPago: "https://mpago.la/2nN7Eup",      // Pegá acá tu link de pago. Ejemplo: "https://mpago.la/abc123"
+
+  wifiRed:     "TeleCentro-67b2",      // Nombre de la red, tal cual aparece en el teléfono
+  wifiClave:   "snakegym123",      // Clave de esa red
+
+  grilla:      "https://drive.google.com/file/d/1khfaByqR4VlMDWBIMipfxd6hFytaf_-T/view",
+  whatsapp:    "5491134866068",
+  mensaje:     "Hola, quiero más información",
+  instagram:   "https://www.instagram.com/snake.gym/",
+  resena:      "https://search.google.com/local/writereview?placeid=ChIJ_ZunjGG3vJURbkfueONfQQ0"
+
+};
+</script>
+
+<meta name="description" content="Grilla de horarios, WhatsApp, Instagram, reseñas, pagos y Wi-Fi de Snake Gym, en Villa Urquiza.">
+<meta name="theme-color" content="#444444">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+
+<!-- Vista previa al compartir el link por WhatsApp. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snake Gym">
+<meta property="og:description" content="Horarios, WhatsApp, Instagram y pagos. Villa Urquiza.">
+<meta property="og:image" content="https://snakegym.github.io/links/portada.jpg">
+
+<link rel="preload" href="montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Montserrat";
+  src: url("montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --gris: #444;
+  --negro: #000;
+  --plata: #c3c4c9;
+  --amarillo: #fbd92f;
+  --blanco: #fff;
+  --texto: #e6e6ea;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--gris);
+  color: var(--texto);
+  font: 500 15px/1.5 "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  position: relative;
+  height: clamp(190px, 29vh, 260px);
+  overflow: hidden;
+}
+.portada img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 17%;
+}
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(68 68 68 / 0) 45%, var(--gris) 100%);
+}
+
+/* La foto arranca gris y a la cobra se le encienden los ojos. */
+@media (prefers-reduced-motion: no-preference) {
+  .portada img { animation: ojos 1s .7s ease-out both; }
+  @keyframes ojos { from { filter: grayscale(1); } to { filter: grayscale(0); } }
+}
+
+/* ---------- Contenido ---------- */
+
+main {
+  position: relative;
+  width: min(100%, 480px);
+  margin: -92px auto 0;
+  padding: 0 20px 28px;
+}
+h1 { margin: 0; }
+h1 img { display: block; width: 256px; height: auto; margin: 0 auto; }
+.bajada { margin: 12px 0 20px; text-align: center; text-wrap: balance; }
+
+.links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+/* Cada botón es una placa como la del logo: negra, borde plata, esquinas cortadas. */
+.placa {
+  --corte: 12px;
+  --borde: var(--plata);
+  --fondo: var(--negro);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 20px 8px 18px;
+  border: 0;
+  background: none;
+  color: var(--blanco);
+  font: 600 clamp(15.5px, 4.4vw, 17px)/1.25 "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.placa::before, .placa::after, .panel::before, .panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% calc(100% - var(--corte)), calc(100% - var(--corte)) 100%, 0 100%);
+}
+.placa::before, .panel::before { inset: 0; background: var(--borde); }
+.placa::after, .panel::after { inset: 2px; background: var(--fondo); }
+.placa::after { --corte: 10.8px; }
+
+.placa svg { flex: none; width: 26px; height: 26px; color: var(--amarillo); }
+.placa svg * { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.placa svg .punto { fill: currentColor; stroke: none; }
+
+.placa:active { --fondo: var(--amarillo); color: var(--negro); }
+.placa:active svg { color: var(--negro); }
+@media (hover: hover) {
+  .placa:hover { --fondo: var(--amarillo); color: var(--negro); }
+  .placa:hover svg { color: var(--negro); }
+}
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+
+.estado { margin-left: auto; font-size: 13px; font-weight: 500; }
+.placa[aria-disabled="true"] { --borde: #85868b; --fondo: #2b2b2c; color: #b9babf; cursor: default; }
+.placa[aria-disabled="true"] svg { color: #97989d; }
+
+.direccion { margin: 22px 0 0; text-align: center; }
+.direccion a { display: inline-block; padding: 6px; color: var(--texto); text-underline-offset: 4px; }
+
+/* ---------- Panel del Wi-Fi ---------- */
+
+dialog {
+  width: min(calc(100% - 32px), 420px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texto);
+}
+dialog::backdrop { background: rgb(20 20 20 / .78); }
+.panel { --borde: var(--plata); --fondo: var(--negro); --corte: 16px; position: relative; isolation: isolate; padding: 24px 24px 18px; }
+.panel::after { --corte: 14.8px; }
+.panel h2 { margin: 0 0 16px; color: var(--blanco); font-size: 21px; font-weight: 700; line-height: 1.25; }
+.panel dl { margin: 0 0 18px; }
+.panel dt { font-size: 14px; }
+.panel dd { margin: 0 0 12px; color: var(--blanco); font-size: 19px; font-weight: 600; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+#wifi-clave { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.panel ol { margin: 18px 0 8px; padding-left: 22px; }
+.panel li { padding-left: 4px; margin-bottom: 6px; }
+.copiar { justify-content: center; --fondo: var(--amarillo); --borde: var(--amarillo); color: var(--negro); }
+@media (hover: hover) { .copiar:hover { --fondo: #ffe766; --borde: #ffe766; } }
+.cerrar { display: block; margin: 0 auto; padding: 10px 16px; border: 0; background: none; color: var(--texto); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* ---------- Computadora: foto a la izquierda, links a la derecha ---------- */
+
+@media (min-width: 900px) {
+  body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; }
+  .portada { position: sticky; top: 0; height: 100vh; }
+  .portada img { object-position: 50% 30%; }
+  .portada::after { background: linear-gradient(to right, rgb(68 68 68 / 0) 60%, var(--gris) 100%); }
+  main { align-self: center; margin: 0 auto; padding: 40px 32px; }
+  h1 img { width: 320px; }
+  .bajada { margin: 16px 0 26px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="portada">
+  <img src="mural.jpg" width="939" height="1174" alt="Mural de una cobra con la boca abierta en la pared del gimnasio">
+</header>
+
+<main>
+  <h1><img src="logo.png" width="880" height="383" alt="Snake Gym"></h1>
+  <p class="bajada">Entrenamiento para la salud y el deporte, en Villa Urquiza</p>
+
+  <nav aria-label="Links de Snake Gym">
+    <ul class="links">
+      <li><a class="placa" id="grilla" href="https://drive.google.com/file/d/1khfaByqR4VlMDWBIMipfxd6hFytaf_-T/view">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v14.5H4zM4 10h16M9.3 10v10M14.7 10v10M4 15h16M8 3v4M16 3v4"/></svg>
+        <span>Grilla de horarios</span></a></li>
+
+      <li><a class="placa" id="whatsapp" href="https://wa.me/5491134866068">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5V6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H8.2z"/><path d="M8.3 9h7.4M8.3 12.5h4.7"/></svg>
+        <span>WhatsApp</span></a></li>
+
+      <li><a class="placa" id="instagram" href="https://www.instagram.com/snake.gym/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.7l1.6-2.5h4.4l1.6 2.5h2.7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.8" r="3.6"/></svg>
+        <span>Instagram</span></a></li>
+
+      <li><a class="placa" id="resena" href="https://search.google.com/local/writereview?placeid=ChIJ_ZunjGG3vJURbkfueONfQQ0">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.3l2.7 5.5 6 .9-4.35 4.25 1 6L12 17.1l-5.35 2.85 1-6L3.3 9.7l6-.9z"/></svg>
+        <span>Dejar reseña en Google</span></a></li>
+
+      <li><a class="placa" id="mercadopago" role="link" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M6.5 14.8h4"/></svg>
+        <span>Pagar con Mercado Pago</span><span class="estado">Próximamente</span></a></li>
+
+      <li><button class="placa" id="wifi" type="button" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 9.3a13.2 13.2 0 0 1 18.4 0M6 12.9a8.6 8.6 0 0 1 12 0M9.1 16.4a4.2 4.2 0 0 1 5.8 0"/><circle class="punto" cx="12" cy="19.5" r="1.5"/></svg>
+        <span>Conectar al Wi-Fi</span><span class="estado">Próximamente</span></button></li>
+    </ul>
+  </nav>
+
+  <p class="direccion"><a href="https://www.google.com/maps/search/?api=1&amp;query=Snake%20Gym%2C%20Av.%20Combatientes%20de%20Malvinas%203660&amp;query_place_id=ChIJ_ZunjGG3vJURbkfueONfQQ0">Av. Combatientes de Malvinas 3660</a></p>
+</main>
+
+<dialog id="panel-wifi" aria-labelledby="titulo-wifi">
+  <div class="panel">
+    <h2 id="titulo-wifi">Wi-Fi de Snake Gym</h2>
+    <dl>
+      <dt>Red</dt><dd id="wifi-red"></dd>
+      <dt>Clave</dt><dd id="wifi-clave"></dd>
+    </dl>
+    <button class="placa copiar" id="copiar" type="button" aria-live="polite">Copiar clave</button>
+    <ol>
+      <li>Copiá la clave.</li>
+      <li>Abrí los ajustes de Wi-Fi de tu teléfono y elegí la red.</li>
+      <li>Pegá la clave y conectate.</li>
+    </ol>
+    <form method="dialog"><button class="cerrar">Cerrar</button></form>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const limpio = v => String(v || "").trim();
+
+  function activar(boton, link) {
+    boton.removeAttribute("aria-disabled");
+    const estado = boton.querySelector(".estado");
+    if (estado) estado.remove();
+    if (link) { boton.removeAttribute("role"); boton.href = link; }
+  }
+  function apagar(boton) {
+    boton.removeAttribute("href");
+    boton.setAttribute("role", "link");
+    boton.setAttribute("aria-disabled", "true");
+    if (!boton.querySelector(".estado")) {
+      const s = document.createElement("span");
+      s.className = "estado"; s.textContent = "Próximamente"; boton.append(s);
+    }
+  }
+  // Si pegan el link sin "https://", se lo agrega.
+  const url = v => { v = limpio(v); return v && !/^https?:\/\//i.test(v) ? "https://" + v : v; };
+
+  const numero = limpio(DATOS.whatsapp).replace(/\D/g, "");
+  const mensaje = limpio(DATOS.mensaje);
+  const links = {
+    grilla: url(DATOS.grilla),
+    whatsapp: numero && "https://wa.me/" + numero + (mensaje ? "?text=" + encodeURIComponent(mensaje) : ""),
+    instagram: url(DATOS.instagram),
+    resena: url(DATOS.resena),
+    mercadopago: url(DATOS.mercadoPago)
+  };
+  for (const id in links) links[id] ? activar(el(id), links[id]) : apagar(el(id));
+
+  // Wi-Fi: el botón abre un panel con la red y la clave lista para copiar.
+  // La clave no se recorta: un espacio podría ser parte de ella.
+  const red = limpio(DATOS.wifiRed), clave = String(DATOS.wifiClave || "");
+  if (!red) return;
+  activar(el("wifi"));
+  el("wifi-red").textContent = red;
+  el("wifi-clave").textContent = clave || "Sin clave, es una red abierta";
+  if (!clave) { el("copiar").remove(); el("panel-wifi").querySelector("ol").remove(); }
+
+  const panel = el("panel-wifi");
+  el("wifi").addEventListener("click", () => panel.showModal());
+  panel.addEventListener("click", e => { if (e.target === panel) panel.close(); });
+
+  let espera;
+  el("copiar")?.addEventListener("click", async e => {
+    const boton = e.currentTarget;
+    let copiada = false;
+    try { await navigator.clipboard.writeText(clave); copiada = true; }
+    catch {
+      const t = document.createElement("textarea");
+      t.value = clave; t.readOnly = true; t.style.position = "fixed"; t.style.opacity = 0;
+      panel.append(t); t.select();
+      copiada = document.execCommand("copy");
+      t.remove();
+    }
+    boton.textContent = copiada ? "Clave copiada" : "No se pudo copiar: mantenela apretada para copiarla";
+    clearTimeout(espera);
+    espera = setTimeout(() => boton.textContent = "Copiar clave", 4000);
+  });
+})();
+</script>
+</body>
+</html>
